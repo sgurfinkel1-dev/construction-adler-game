@@ -1,13 +1,8 @@
 import { useEffect, useState } from 'react'
-
-const LINKS = [
-  ['Empreendimentos', '#empreendimentos'],
-  ['História', '#historia'],
-  ['Jogo', '#jogo'],
-  ['Empresa', '#empresa'],
-]
+import { useContent } from '../cms'
 
 export default function Nav() {
+  const { nav } = useContent()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -32,13 +27,13 @@ export default function Nav() {
         {open ? '✕' : '☰'}
       </button>
       <div className={`nav-links ${open ? 'open' : ''}`}>
-        {LINKS.map(([label, href]) => (
-          <a key={href} href={href} onClick={() => setOpen(false)}>
-            {label}
+        {nav.links.map((l) => (
+          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+            {l.label}
           </a>
         ))}
         <a href="#contato" className="nav-cta" onClick={() => setOpen(false)}>
-          Contato
+          {nav.cta}
         </a>
       </div>
     </nav>

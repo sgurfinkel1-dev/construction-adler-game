@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useContent } from '../cms'
 
 export default function Hero() {
+  const { hero } = useContent()
   const [heroVisible, setHeroVisible] = useState(false)
 
   useEffect(() => {
@@ -27,15 +29,12 @@ export default function Hero() {
       <div className="hero-overlay" />
 
       <div className={`wrap hero-content ${heroVisible ? 'visible' : ''}`}>
-        <p className="eyebrow">Adler Incorporadora</p>
-        <h1>Realizando o sonho de <span className="accent">morar bem</span></h1>
-        <p className="hero-lead">
-          Qualidade, evolução e comprometimento em cada empreendimento — do terreno
-          ao acabamento final, com a tranquilidade e a segurança que sua família merece.
-        </p>
+        <p className="eyebrow">{hero.eyebrow}</p>
+        <h1>{hero.title} <span className="accent">{hero.titleAccent}</span></h1>
+        <p className="hero-lead">{hero.lead}</p>
         <div className="hero-actions">
-          <a href="#empreendimentos" className="btn btn-primary">Ver empreendimentos</a>
-          <a href="#contato" className="btn btn-ghost">Fale conosco</a>
+          <a href="#empreendimentos" className="btn btn-primary">{hero.primaryCta}</a>
+          <a href="#contato" className="btn btn-ghost">{hero.ghostCta}</a>
         </div>
       </div>
 

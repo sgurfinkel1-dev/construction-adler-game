@@ -1,26 +1,22 @@
 import { useState } from 'react'
 import { useAutoAnimate } from '@formkit/auto-animate/react'
 import Game from '../game/Game'
+import { useContent } from '../cms'
 
 /* ---------------- Values ---------------- */
-const VALUES = [
-  { ico: '◆', title: 'Qualidade', text: 'Priorizamos a qualidade desde a escolha do terreno até o acabamento final do imóvel, visando a satisfação dos nossos clientes.' },
-  { ico: '↗', title: 'Evolução', text: 'Processos de melhoria contínua em técnicas construtivas e no desenvolvimento do nosso capital humano.' },
-  { ico: '✓', title: 'Comprometimento', text: 'Comprometidos com o resultado final, com o cumprimento de prazos e das metas estabelecidas.' },
-]
-
 export function Values() {
+  const { values } = useContent()
   const [valuesRef] = useAutoAnimate()
   return (
     <section id="empresa" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <p className="eyebrow">Nosso objetivo</p>
-          <h2>Melhorar a sua qualidade de vida</h2>
-          <p>Realizamos o seu sonho de morar com tranquilidade, segurança e felicidade.</p>
+          <p className="eyebrow">{values.eyebrow}</p>
+          <h2>{values.title}</h2>
+          <p>{values.text}</p>
         </div>
         <div className="values-grid" ref={valuesRef}>
-          {VALUES.map((v) => (
+          {values.items.map((v) => (
             <div key={v.title} className="value-card">
               <div className="ico">{v.ico}</div>
               <h3>{v.title}</h3>
@@ -34,28 +30,19 @@ export function Values() {
 }
 
 /* ---------------- Empreendimentos ---------------- */
-const EMP = [
-  { name: 'Califórnia Residencial', city: 'Condomínio residencial', img: 'https://www.adlerincorporadora.com.br/wp-content/uploads/2018/02/Adler-Incorporadora_California-Residencial-768x512.png' },
-  { name: 'Flórida Residencial', city: 'Condomínio residencial', img: 'https://www.adlerincorporadora.com.br/wp-content/uploads/2022/02/Adler_Empreendimentos_Florida-Residencial-768x512.jpg' },
-  { name: 'Reserva Ilhas Açores', city: 'Eco condomínio', img: 'https://www.adlerincorporadora.com.br/wp-content/uploads/2022/02/Adler_Empreendimentos_Ilha-Acores-768x512.jpg' },
-  { name: 'Reserva Munique Eco Club', city: 'Eco club', img: 'https://www.adlerincorporadora.com.br/wp-content/uploads/2022/02/Adler-Empreendimentos_Munique-768x512.jpg' },
-  { name: 'Condomínio Green Life', city: 'Vida ao ar livre', img: 'https://www.adlerincorporadora.com.br/wp-content/uploads/2024/02/Adler.jpg' },
-  { name: 'Residencial Maranello', city: 'Condomínio residencial', img: 'https://www.adlerincorporadora.com.br/wp-content/uploads/2025/04/Adler-Residencial-Maranello_previa-maranello-1-768x513.jpg' },
-  { name: 'Reserva Algarve Eco Club', city: 'Eco club', img: 'https://www.adlerincorporadora.com.br/wp-content/uploads/2022/02/Adler-Empreendimentos_Algarve-768x513.jpg', soon: true },
-]
-
 export function Empreendimentos() {
+  const { empreendimentos } = useContent()
   const [empRef] = useAutoAnimate()
   return (
     <section id="empreendimentos" className="section">
       <div className="wrap">
         <div className="section-head">
-          <p className="eyebrow">Conheça todos os nossos</p>
-          <h2>Empreendimentos</h2>
-          <p>Projetos pensados para quem busca conforto, segurança e contato com a natureza.</p>
+          <p className="eyebrow">{empreendimentos.eyebrow}</p>
+          <h2>{empreendimentos.title}</h2>
+          <p>{empreendimentos.text}</p>
         </div>
         <div className="emp-grid" ref={empRef}>
-          {EMP.map((e) => (
+          {empreendimentos.items.map((e) => (
             <div key={e.name} className="emp-card">
               <img src={e.img} alt={e.name} className="emp-bg" />
               {e.soon && <span className="emp-badge">Em breve</span>}
@@ -73,6 +60,7 @@ export function Empreendimentos() {
 
 /* ---------------- História (second video) ---------------- */
 export function Historia() {
+  const { historia } = useContent()
   return (
     <section id="historia" className="section alt">
       <div className="wrap historia-grid">
@@ -89,22 +77,18 @@ export function Historia() {
           />
         </div>
         <div className="historia-text">
-          <p className="eyebrow">Nossa história</p>
-          <h2>Construindo confiança, entrega após entrega</h2>
-          <p>
-            A Adler Incorporadora nasceu do compromisso de transformar terrenos em
-            lares — unindo técnica construtiva, planejamento e cuidado com cada
-            detalhe. Ao longo dos anos, evoluímos em processos e pessoas para
-            entregar empreendimentos que valorizam quem mora e a região onde estão.
-          </p>
-          <p>
-            Cada projeto carrega a mesma promessa: qualidade do terreno ao
-            acabamento, prazos cumpridos e a tranquilidade de morar bem.
-          </p>
+          <p className="eyebrow">{historia.eyebrow}</p>
+          <h2>{historia.title}</h2>
+          {historia.paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
           <div className="historia-stats">
-            <div className="stat"><strong>7+</strong><span>Empreendimentos</span></div>
-            <div className="stat"><strong>100%</strong><span>Foco em qualidade</span></div>
-            <div className="stat"><strong>∞</strong><span>Compromisso</span></div>
+            {historia.stats.map((s) => (
+              <div className="stat" key={s.label}>
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -114,13 +98,14 @@ export function Historia() {
 
 /* ---------------- Game ---------------- */
 export function GameSection() {
+  const { game } = useContent()
   return (
     <section id="jogo" className="section game-section">
       <div className="wrap">
         <div className="section-head">
-          <p className="eyebrow">Enquanto você decide</p>
-          <h2>Excavator Rally</h2>
-          <p>Um joguinho da casa: pilote a escavadeira por terrenos variados, salte nas rampas e bata o tempo da medalha. 🏗️</p>
+          <p className="eyebrow">{game.eyebrow}</p>
+          <h2>{game.title}</h2>
+          <p>{game.text}</p>
         </div>
         <div>
           <div className="game-frame">
@@ -134,17 +119,18 @@ export function GameSection() {
 
 /* ---------------- Contato ---------------- */
 export function Contato() {
+  const { contato } = useContent()
   const [sent, setSent] = useState(false)
   return (
     <section id="contato" className="section navy">
       <div className="wrap contato-grid">
         <div className="contato-info">
-          <p className="eyebrow">Contato</p>
-          <h2>Vamos realizar o seu sonho</h2>
-          <p>Entre em contato para conhecer nossos empreendimentos e tirar suas dúvidas. Nossa equipe está pronta para ajudar.</p>
-          <div className="contact-item"><span className="ico">📞</span> 11 97679-1667</div>
-          <div className="contact-item"><span className="ico">✉️</span> contato@adlerincorporadora.com.br</div>
-          <div className="contact-item"><span className="ico">📍</span> São Paulo · SP</div>
+          <p className="eyebrow">{contato.eyebrow}</p>
+          <h2>{contato.title}</h2>
+          <p>{contato.text}</p>
+          <div className="contact-item"><span className="ico">📞</span> {contato.phone}</div>
+          <div className="contact-item"><span className="ico">✉️</span> {contato.email}</div>
+          <div className="contact-item"><span className="ico">📍</span> {contato.location}</div>
         </div>
         <div>
           <form
@@ -167,6 +153,7 @@ export function Contato() {
 
 /* ---------------- Footer ---------------- */
 export function Footer() {
+  const { footer } = useContent()
   return (
     <footer className="footer">
       <div className="wrap">
@@ -175,7 +162,7 @@ export function Footer() {
           <a href="#" aria-label="Instagram">◎</a>
           <a href="#" aria-label="LinkedIn">in</a>
         </div>
-        <p>© 2026 Adler Incorporadora — Realizando o sonho de morar bem.</p>
+        <p>{footer.copyright}</p>
       </div>
     </footer>
   )
