@@ -1,0 +1,10 @@
+# Example positions. Copy to portfolio.csv and edit for your own book.
+# kind: share | call | put
+# For shares: quantity=# shares, entry_price=price/share; leave option fields blank.
+# For options: quantity=# contracts (x100), entry_price=premium/contract,
+#              strike, expiry (YYYY-MM-DD), iv (annualized decimal) required.
+# target/stop are compared against the UNDERLYING spot price (optional).
+symbol,kind,quantity,entry_price,target,stop,strike,expiry,iv
+HIMS,share,100,52.00,75.00,44.00,,,
+NOK,call,10,0.95,6.00,,20.00,2027-01-15,0.35
+NOW,call,2,120.00,1100.00,850.00,1200.00,2027-01-15,0.30

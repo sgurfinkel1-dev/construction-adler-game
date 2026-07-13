@@ -1,0 +1,3 @@
+# Core tool needs NOTHING beyond the Python 3.9+ standard library.
+# The following are OPTIONAL and only enable live data via `--live`:
+# yfinance>=0.2.40

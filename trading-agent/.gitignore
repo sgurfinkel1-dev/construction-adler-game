@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Your real book stays local; only the example is committed.
+portfolio.csv
+data/snapshots/
